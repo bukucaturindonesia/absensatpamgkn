@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <title>Absensi Pegawai - ABSENSI GKN MAMUJU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="attendance">
+  <header class="app-header">
+    <a class="brand brand-compact" href="index.html">
+      <span class="brand-mark" aria-hidden="true"><i data-lucide="building-2"></i></span>
+      <span><strong>ABSENSI GKN</strong><small>Portal Pegawai</small></span>
+    </a>
+    <button id="guardLogout" class="button button-quiet" type="button">
+      <i data-lucide="log-out"></i><span>Keluar</span>
+    </button>
+  </header>
+
+  <main class="attendance-shell">
+    <section class="guard-welcome">
+      <div>
+        <span class="eyebrow">Pegawai GKN Mamuju</span>
+        <h1 id="welcomeName">Halo, Pegawai</h1>
+        <p id="guardShift"><i data-lucide="clock-3"></i> Shift belum tersedia</p>
+      </div>
+      <div class="clock-panel">
+        <span id="liveDate">-</span>
+        <strong id="liveClock">00:00:00</strong>
+        <small>WITA</small>
+      </div>
+    </section>
+
+    <div id="configNotice" class="notice notice-warning hidden" role="alert">
+      <i data-lucide="triangle-alert"></i>
+      <span>Supabase belum dikonfigurasi. Data belum dapat disimpan.</span>
+    </div>
+
+    <section class="today-panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Kehadiran hari ini</span>
+          <h2 id="todayTitle">Status absensi</h2>
+        </div>
+        <span id="attendanceBadge" class="status-badge status-neutral">Belum Absen</span>
+      </div>
+
+      <div class="attendance-timeline">
+        <article class="timeline-item" id="checkInTimeline">
+          <span class="timeline-icon"><i data-lucide="log-in"></i></span>
+          <div>
+            <span>Absen Masuk</span>
+            <strong id="checkInValue">Belum tercatat</strong>
+          </div>
+        </article>
+        <span class="timeline-line"></span>
+        <article class="timeline-item" id="checkOutTimeline">
+          <span class="timeline-icon"><i data-lucide="log-out"></i></span>
+          <div>
+            <span>Absen Pulang</span>
+            <strong id="checkOutValue">Belum tercatat</strong>
+          </div>
+        </article>
+      </div>
+
+      <div class="attendance-actions">
+        <button id="checkInButton" class="attendance-button check-in-button" type="button">
+          <span class="attendance-button-icon"><i data-lucide="camera"></i></span>
+          <span><strong>Absen Masuk</strong><small>Lokasi dan selfie diperlukan</small></span>
+        </button>
+        <button id="checkOutButton" class="attendance-button check-out-button" type="button">
+          <span class="attendance-button-icon"><i data-lucide="door-open"></i></span>
+          <span><strong>Absen Pulang</strong><small>Selesaikan jam kerja hari ini</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="info-strip">
+      <i data-lucide="info"></i>
+      <p>Absen setelah pukul <strong>07:35 WITA</strong> akan tercatat sebagai terlambat. Pastikan GPS dan kamera HP diizinkan.</p>
+    </section>
+
+    <section class="employee-request-panel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Ketidakhadiran</span>
+          <h2>Ajukan Izin, Sakit, atau Cuti</h2>
+        </div>
+      </div>
+      <form id="employeeRequestForm" class="form-stack">
+        <div class="form-row request-form-row">
+          <label class="field">
+            <span>Jenis pengajuan</span>
+            <select id="requestType" required>
+              <option value="">Pilih jenis</option>
+              <option value="izin">Izin</option>
+              <option value="sakit">Sakit</option>
+              <option value="cuti">Cuti</option>
+            </select>
+          </label>
+          <label class="field"><span>Tanggal mulai</span><input id="requestStartDate" type="date" required></label>
+          <label class="field"><span>Tanggal selesai</span><input id="requestEndDate" type="date" required></label>
+        </div>
+        <label class="field"><span>Alasan</span><textarea id="requestReason" rows="3" minlength="5" placeholder="Jelaskan alasan pengajuan" required></textarea></label>
+        <button class="button button-primary request-submit-button" type="submit"><i data-lucide="send"></i><span>Kirim Pengajuan</span></button>
+      </form>
+
+      <div class="request-history">
+        <div class="table-meta">
+          <div><h3>Riwayat Pengajuan</h3><p>Status terbaru dari admin.</p></div>
+          <button id="refreshEmployeeRequests" class="icon-button" type="button" aria-label="Muat ulang" title="Muat ulang"><i data-lucide="refresh-cw"></i></button>
+        </div>
+        <div id="employeeRequestList" class="request-list"></div>
+        <div id="employeeRequestEmpty" class="empty-state hidden"><i data-lucide="inbox"></i><strong>Belum ada pengajuan</strong><span>Pengajuan Anda akan tampil di sini.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="cameraModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cameraTitle">
+    <div class="modal-backdrop" data-close-camera></div>
+    <section class="modal-card camera-modal-card">
+      <header class="modal-header">
+        <div><span class="eyebrow">Verifikasi kehadiran</span><h2 id="cameraTitle">Selfie & lokasi</h2></div>
+        <button class="icon-button" type="button" data-close-camera aria-label="Tutup" title="Tutup"><i data-lucide="x"></i></button>
+      </header>
+      <div class="camera-frame">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <canvas id="cameraCanvas" class="hidden"></canvas>
+        <img id="cameraFallbackPreview" class="hidden" alt="Pratinjau selfie">
+        <div id="cameraLoading" class="camera-loading"><i data-lucide="loader-circle"></i><span>Menyiapkan kamera...</span></div>
+      </div>
+      <div class="capture-status">
+        <div id="gpsStatus" class="capture-status-item is-loading">
+          <i data-lucide="map-pin"></i><span>Mencari lokasi GPS...</span>
+        </div>
+        <div id="cameraStatus" class="capture-status-item is-loading">
+          <i data-lucide="camera"></i><span>Meminta izin kamera...</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <label class="button button-secondary camera-fallback-button hidden" for="cameraFile">
+          <i data-lucide="image-plus"></i><span>Pilih dari kamera</span>
+        </label>
+        <input id="cameraFile" class="visually-hidden" type="file" accept="image/*" capture="user">
+        <button class="button button-primary button-block" id="confirmCheckIn" type="button" disabled>
+          <i data-lucide="scan-face"></i><span>Ambil Selfie & Absen</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="script.js?v=2"></script>
+</body>
+</html>

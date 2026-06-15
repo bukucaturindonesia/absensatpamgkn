@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <title>Admin - ABSENSI GKN MAMUJU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="admin">
+  <main id="adminLoginView" class="auth-shell">
+    <section class="auth-card">
+      <a class="back-link" href="index.html"><i data-lucide="arrow-left"></i> Kembali</a>
+      <div class="brand auth-brand">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="building-2"></i></span>
+        <span><strong>ABSENSI GKN</strong><small>Portal Admin Mamuju</small></span>
+      </div>
+      <div class="auth-heading">
+        <h1>Login Admin</h1>
+        <p>Masukkan username dan password/PIN admin.</p>
+      </div>
+      <div id="configNotice" class="notice notice-warning hidden" role="alert">
+        <i data-lucide="triangle-alert"></i>
+        <span>Supabase belum dikonfigurasi. Ikuti README atau buka dengan <strong>?demo=1</strong>.</span>
+      </div>
+      <form id="adminLoginForm" class="form-stack">
+        <label class="field">
+          <span>Username</span>
+          <span class="input-wrap">
+            <i data-lucide="user"></i>
+            <input id="adminUsername" type="text" autocomplete="username" placeholder="Masukkan username" required>
+          </span>
+        </label>
+        <label class="field">
+          <span>Password atau PIN</span>
+          <span class="input-wrap">
+            <i data-lucide="lock-keyhole"></i>
+            <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Masukkan password/PIN" required>
+            <button class="icon-button password-toggle" type="button" aria-label="Tampilkan password" title="Tampilkan password"><i data-lucide="eye"></i></button>
+          </span>
+        </label>
+        <button class="button button-primary button-block button-large" type="submit">
+          <i data-lucide="log-in"></i><span>Masuk ke Dashboard</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <div id="adminDashboard" class="admin-layout hidden">
+    <aside class="admin-sidebar">
+      <div class="brand sidebar-brand">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="building-2"></i></span>
+        <span><strong>ABSENSI GKN</strong><small>Mamuju</small></span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Navigasi admin">
+        <button class="nav-item active" type="button" data-admin-view="dashboardView" data-title="Dashboard">
+          <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+        </button>
+        <button class="nav-item" type="button" data-admin-view="employeesView" data-title="Data Pegawai">
+          <i data-lucide="users"></i><span>Data Pegawai</span>
+        </button>
+        <button class="nav-item" type="button" data-admin-view="attendanceView" data-title="Absensi Hari Ini">
+          <i data-lucide="clipboard-check"></i><span>Absensi Hari Ini</span>
+        </button>
+        <button class="nav-item" type="button" data-admin-view="izinView" data-title="Pengajuan Izin">
+          <i data-lucide="file-clock"></i><span>Pengajuan Izin</span>
+        </button>
+        <button class="nav-item" type="button" data-admin-view="sakitView" data-title="Pengajuan Sakit">
+          <i data-lucide="heart-pulse"></i><span>Pengajuan Sakit</span>
+        </button>
+        <button class="nav-item" type="button" data-admin-view="cutiView" data-title="Pengajuan Cuti">
+          <i data-lucide="calendar-range"></i><span>Pengajuan Cuti</span>
+        </button>
+        <button class="nav-item" type="button" data-admin-view="reportsView" data-title="Laporan Bulanan">
+          <i data-lucide="chart-no-axes-combined"></i><span>Laporan Bulanan</span>
+        </button>
+        <button class="nav-item" type="button" data-admin-view="exportView" data-title="Export Excel" data-roles="super_admin,admin_umum">
+          <i data-lucide="sheet"></i><span>Export Excel</span>
+        </button>
+        <button class="nav-item" type="button" data-admin-view="adminsView" data-title="Manajemen Admin" data-roles="super_admin">
+          <i data-lucide="shield-check"></i><span>Manajemen Admin</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-identity">
+          <span class="avatar"><i data-lucide="user-round"></i></span>
+          <div>
+            <strong id="adminIdentity">Administrator</strong>
+            <small id="adminRoleIdentity">-</small>
+          </div>
+        </div>
+        <button id="adminLogout" class="nav-item logout-item" type="button">
+          <i data-lucide="log-out"></i><span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button id="sidebarToggle" class="icon-button mobile-menu-button" type="button" aria-label="Buka menu" title="Buka menu"><i data-lucide="menu"></i></button>
+        <div>
+          <span class="eyebrow">Dashboard Admin</span>
+          <h1 id="adminPageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-date"><i data-lucide="calendar-days"></i><span id="adminToday">-</span></div>
+      </header>
+
+      <main class="admin-content">
+        <div id="accessDenied" class="notice notice-danger hidden" role="alert">
+          <i data-lucide="shield-x"></i><span>Anda tidak memiliki akses</span>
+        </div>
+
+        <section id="dashboardView" class="admin-view">
+          <div class="welcome-admin-card">
+            <div>
+              <span class="eyebrow">Ringkasan akses</span>
+              <h2 id="welcomeAdminName">Selamat datang</h2>
+              <p id="welcomeAdminScope">Memuat hak akses...</p>
+            </div>
+            <span id="adminRoleBadge" class="status-badge status-present">Admin</span>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon stat-blue"><i data-lucide="users"></i></span><div><span>Pegawai Aktif</span><strong id="statEmployees">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon stat-green"><i data-lucide="circle-check-big"></i></span><div><span>Hadir Hari Ini</span><strong id="statPresent">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon stat-amber"><i data-lucide="clock-alert"></i></span><div><span>Pengajuan Pending</span><strong id="statPending">0</strong></div></article>
+            <article class="stat-card"><span class="stat-icon stat-gray"><i data-lucide="layers-3"></i></span><div><span>Cakupan Bagian</span><strong id="statScope">-</strong></div></article>
+          </div>
+          <section class="data-section">
+            <div class="table-meta">
+              <div><h2>Aktivitas Hari Ini</h2><p>Absensi terbaru sesuai cakupan akses Anda.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Pegawai</th><th>Bagian</th><th>Masuk</th><th>Pulang</th><th>Status</th></tr></thead>
+                <tbody id="dashboardAttendanceBody"></tbody>
+              </table>
+              <div id="dashboardEmpty" class="empty-state hidden"><i data-lucide="inbox"></i><strong>Belum ada aktivitas</strong><span>Absensi hari ini akan muncul di sini.</span></div>
+            </div>
+          </section>
+        </section>
+
+        <section id="employeesView" class="admin-view hidden">
+          <section class="data-section">
+            <div class="table-meta">
+              <div><h2>Daftar Pegawai</h2><p id="employeeScopeText">Data pegawai sesuai hak akses.</p></div>
+              <button id="addEmployeeButton" class="button button-primary" type="button" data-roles="super_admin">
+                <i data-lucide="user-plus"></i><span>Tambah Pegawai</span>
+              </button>
+            </div>
+            <div class="filters-grid filters-grid-compact">
+              <label class="field compact-field"><span>Cari</span><input id="employeeSearch" type="search" placeholder="Nama pegawai"></label>
+              <label class="field compact-field"><span>Bagian</span><select id="employeeSectionFilter"><option value="">Semua bagian</option><option>Pramubakti</option><option>Cleaning Service</option><option>Satpam</option><option>Teknisi</option></select></label>
+              <label class="field compact-field"><span>Status</span><select id="employeeStatusFilter"><option value="">Semua status</option><option value="aktif">Aktif</option><option value="nonaktif">Nonaktif</option></select></label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Nama</th><th>Bagian</th><th>Shift</th><th>Telepon</th><th>Status</th><th class="align-right">Aksi</th></tr></thead>
+                <tbody id="employeesTableBody"></tbody>
+              </table>
+              <div id="employeesEmpty" class="empty-state hidden"><i data-lucide="users"></i><strong>Data tidak ditemukan</strong><span>Ubah filter atau tambahkan pegawai baru.</span></div>
+            </div>
+          </section>
+        </section>
+
+        <section id="attendanceView" class="admin-view hidden">
+          <section class="data-section">
+            <div class="table-meta">
+              <div><h2>Absensi Hari Ini</h2><p id="attendanceSubtitle">Memuat data...</p></div>
+              <button id="refreshAttendance" class="icon-button" type="button" aria-label="Muat ulang" title="Muat ulang"><i data-lucide="refresh-cw"></i></button>
+            </div>
+            <div class="filters-grid filters-grid-compact">
+              <label class="field compact-field"><span>Tanggal</span><input id="attendanceDate" type="date"></label>
+              <label class="field compact-field"><span>Bagian</span><select id="attendanceSectionFilter"><option value="">Semua bagian</option><option>Pramubakti</option><option>Cleaning Service</option><option>Satpam</option><option>Teknisi</option></select></label>
+              <label class="field compact-field"><span>Cari</span><input id="attendanceSearch" type="search" placeholder="Nama pegawai"></label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Pegawai</th><th>Bagian</th><th>Masuk</th><th>Pulang</th><th>Durasi</th><th>Status</th><th>Lokasi</th><th>Selfie</th></tr></thead>
+                <tbody id="attendanceTableBody"></tbody>
+              </table>
+              <div id="attendanceEmpty" class="empty-state hidden"><i data-lucide="clipboard-x"></i><strong>Data tidak ditemukan</strong><span>Belum ada absensi pada filter ini.</span></div>
+            </div>
+          </section>
+        </section>
+
+        <section id="izinView" class="admin-view hidden request-view" data-request-type="izin">
+          <div class="request-view-content"></div>
+        </section>
+        <section id="sakitView" class="admin-view hidden request-view" data-request-type="sakit">
+          <div class="request-view-content"></div>
+        </section>
+        <section id="cutiView" class="admin-view hidden request-view" data-request-type="cuti">
+          <div class="request-view-content"></div>
+        </section>
+
+        <section id="reportsView" class="admin-view hidden">
+          <section class="data-section">
+            <div class="table-meta">
+              <div><h2>Laporan Bulanan</h2><p>Rekap kehadiran per pegawai dan bagian.</p></div>
+              <button id="refreshReport" class="icon-button" type="button" aria-label="Muat ulang" title="Muat ulang"><i data-lucide="refresh-cw"></i></button>
+            </div>
+            <div class="filters-grid filters-grid-compact">
+              <label class="field compact-field"><span>Bulan</span><input id="reportMonth" type="month"></label>
+              <label class="field compact-field"><span>Bagian</span><select id="reportSectionFilter"><option value="">Semua bagian</option><option>Pramubakti</option><option>Cleaning Service</option><option>Satpam</option><option>Teknisi</option></select></label>
+              <label class="field compact-field"><span>Cari</span><input id="reportSearch" type="search" placeholder="Nama pegawai"></label>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Pegawai</th><th>Bagian</th><th>Total Masuk</th><th>Hadir</th><th>Terlambat</th><th>Sudah Pulang</th><th>Total Durasi</th></tr></thead>
+                <tbody id="reportTableBody"></tbody>
+              </table>
+              <div id="reportEmpty" class="empty-state hidden"><i data-lucide="chart-no-axes-combined"></i><strong>Belum ada data</strong><span>Laporan akan muncul setelah ada absensi.</span></div>
+            </div>
+          </section>
+        </section>
+
+        <section id="exportView" class="admin-view hidden">
+          <section class="data-section export-panel">
+            <div class="table-meta">
+              <div><h2>Export Laporan</h2><p>Unduh data yang sudah dibatasi sesuai hak akses Anda.</p></div>
+            </div>
+            <div class="filters-grid">
+              <label class="field compact-field"><span>Tanggal mulai</span><input id="exportStartDate" type="date"></label>
+              <label class="field compact-field"><span>Tanggal selesai</span><input id="exportEndDate" type="date"></label>
+              <label class="field compact-field"><span>Bagian</span><select id="exportSectionFilter"><option value="">Semua bagian</option><option>Pramubakti</option><option>Cleaning Service</option><option>Satpam</option><option>Teknisi</option></select></label>
+            </div>
+            <div class="export-card-grid">
+              <article class="export-card"><i data-lucide="sheet"></i><div><h3>Microsoft Excel</h3><p>Format XLSX untuk pengolahan laporan lanjutan.</p></div><button id="exportExcel" class="button button-primary" type="button">Download Excel</button></article>
+              <article class="export-card"><i data-lucide="file-down"></i><div><h3>CSV</h3><p>Format ringan yang dapat dibuka di berbagai aplikasi.</p></div><button id="exportCsv" class="button button-secondary" type="button">Download CSV</button></article>
+            </div>
+          </section>
+        </section>
+
+        <section id="adminsView" class="admin-view hidden">
+          <section class="data-section">
+            <div class="table-meta">
+              <div><h2>Manajemen Admin</h2><p>Hanya Super Admin yang dapat mengelola akun ini.</p></div>
+              <button id="addAdminButton" class="button button-primary" type="button">
+                <i data-lucide="user-plus"></i><span>Tambah Admin</span>
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Admin</th><th>Username</th><th>Role</th><th>Bagian</th><th>Status</th><th class="align-right">Aksi</th></tr></thead>
+                <tbody id="adminsTableBody"></tbody>
+              </table>
+              <div id="adminsEmpty" class="empty-state hidden"><i data-lucide="shield-check"></i><strong>Belum ada admin</strong><span>Tambahkan akun admin pertama.</span></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="employeeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="employeeModalTitle">
+    <div class="modal-backdrop" data-close-employee-modal></div>
+    <section class="modal-card form-modal-card">
+      <header class="modal-header">
+        <div><span class="eyebrow">Data Pegawai</span><h2 id="employeeModalTitle">Tambah Pegawai</h2></div>
+        <button class="icon-button" type="button" data-close-employee-modal aria-label="Tutup" title="Tutup"><i data-lucide="x"></i></button>
+      </header>
+      <form id="employeeForm" class="form-stack">
+        <input id="employeeEditId" type="hidden">
+        <label class="field"><span>Nama lengkap</span><input id="employeeName" type="text" required></label>
+        <div class="form-row">
+          <label class="field"><span>Bagian</span><select id="employeeBagian" required><option value="">Pilih bagian</option><option>Pramubakti</option><option>Cleaning Service</option><option>Satpam</option><option>Teknisi</option></select></label>
+          <label class="field"><span>Shift</span><select id="employeeShift" required><option value="">Pilih shift</option><option>Pagi</option><option>Siang</option><option>Malam</option></select></label>
+        </div>
+        <label class="field"><span>Nomor telepon</span><input id="employeePhone" type="tel" placeholder="08xxxxxxxxxx"></label>
+        <label class="field"><span>PIN <small id="employeePinHint"></small></span><input id="employeePin" type="password" inputmode="numeric" maxlength="12"></label>
+        <label class="toggle-row"><span><strong>Akun aktif</strong><small>Pegawai dapat login dan melakukan absensi.</small></span><input id="employeeActive" type="checkbox" checked><span class="toggle-control"></span></label>
+        <div class="modal-actions horizontal-actions">
+          <button class="button button-secondary" type="button" data-close-employee-modal>Batal</button>
+          <button class="button button-primary" type="submit"><i data-lucide="save"></i><span>Simpan</span></button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-backdrop" data-close-admin-modal></div>
+    <section class="modal-card form-modal-card">
+      <header class="modal-header">
+        <div><span class="eyebrow">Akun Admin</span><h2 id="adminModalTitle">Tambah Admin</h2></div>
+        <button class="icon-button" type="button" data-close-admin-modal aria-label="Tutup" title="Tutup"><i data-lucide="x"></i></button>
+      </header>
+      <form id="adminForm" class="form-stack">
+        <input id="adminEditId" type="hidden">
+        <label class="field"><span>Nama lengkap</span><input id="adminName" type="text" required></label>
+        <label class="field"><span>Username</span><input id="adminFormUsername" type="text" autocomplete="off" required></label>
+        <label class="field"><span>Password/PIN <small id="adminPasswordHint"></small></span><input id="adminFormPassword" type="password" autocomplete="new-password" minlength="6"></label>
+        <div class="form-row">
+          <label class="field"><span>Role</span><select id="adminRole" required><option value="super_admin">Super Admin</option><option value="admin_umum">Admin Umum</option><option value="admin_bagian">Admin Bagian</option></select></label>
+          <label class="field" id="adminBagianField"><span>Bagian</span><select id="adminBagian" required><option value="Semua">Semua</option><option>Pramubakti</option><option>Cleaning Service</option><option>Satpam</option><option>Teknisi</option></select></label>
+        </div>
+        <label class="field"><span>Status</span><select id="adminStatus" required><option value="aktif">Aktif</option><option value="nonaktif">Nonaktif</option></select></label>
+        <div class="modal-actions horizontal-actions">
+          <button class="button button-secondary" type="button" data-close-admin-modal>Batal</button>
+          <button class="button button-primary" type="submit"><i data-lucide="save"></i><span>Simpan</span></button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="photoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="photoModalTitle">
+    <div class="modal-backdrop" data-close-photo-modal></div>
+    <section class="modal-card photo-modal-card">
+      <header class="modal-header"><h2 id="photoModalTitle">Foto Selfie</h2><button class="icon-button" type="button" data-close-photo-modal aria-label="Tutup" title="Tutup"><i data-lucide="x"></i></button></header>
+      <img id="photoModalImage" alt="Foto selfie absensi">
+    </section>
+  </div>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script type="module" src="admin.js?v=2"></script>
+</body>
+</html>

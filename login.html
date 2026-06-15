@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <title>Login Pegawai - ABSENSI GKN MAMUJU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body data-page="guard-login">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <a class="back-link" href="index.html"><i data-lucide="arrow-left"></i> Kembali</a>
+
+      <div class="brand auth-brand">
+        <span class="brand-mark" aria-hidden="true"><i data-lucide="building-2"></i></span>
+        <span><strong>ABSENSI GKN</strong><small>Portal Pegawai</small></span>
+      </div>
+
+      <div class="auth-heading">
+        <h1>Selamat bertugas</h1>
+        <p>Masukkan nama dan PIN pegawai yang terdaftar.</p>
+      </div>
+
+      <div id="configNotice" class="notice notice-warning hidden" role="alert">
+        <i data-lucide="triangle-alert"></i>
+        <span>Supabase belum dikonfigurasi. Ikuti README atau buka dengan <strong>?demo=1</strong>.</span>
+      </div>
+
+      <form id="guardLoginForm" class="form-stack">
+        <label class="field">
+          <span>Nama pegawai</span>
+          <span class="input-wrap">
+            <i data-lucide="user"></i>
+            <input id="guardName" name="name" type="text" autocomplete="name" placeholder="Contoh: Budi Santoso" required>
+          </span>
+        </label>
+
+        <label class="field">
+          <span>PIN</span>
+          <span class="input-wrap">
+            <i data-lucide="key-round"></i>
+            <input id="guardPin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" placeholder="Masukkan PIN" required>
+            <button class="icon-button password-toggle" type="button" aria-label="Tampilkan PIN" title="Tampilkan PIN">
+              <i data-lucide="eye"></i>
+            </button>
+          </span>
+        </label>
+
+        <button class="button button-primary button-block button-large" type="submit">
+          <i data-lucide="log-in"></i>
+          <span>Masuk</span>
+        </button>
+      </form>
+
+      <p class="auth-help"><i data-lucide="circle-help"></i> Berlaku untuk Pramubakti, Cleaning Service, Satpam, dan Teknisi.</p>
+    </section>
+  </main>
+
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="script.js?v=2"></script>
+</body>
+</html>
